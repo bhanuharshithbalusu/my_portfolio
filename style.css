@@ -138,6 +138,85 @@ header {
 .socials a:hover {
   color: #1a5276;
 }
+/* ========================= */
+/* Resume Button Styles - Updated */
+/* ========================= */
+
+.resume-section {
+  margin: 1.5rem 0;
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.btn.primary.resume-btn {
+  background: #2874a6; /* Same as Get In Touch button */
+  color: #fff;
+  padding: 0.8rem 1.6rem; /* Same padding as other buttons */
+  border-radius: 25px; /* Same border radius */
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: 0.3s; /* Same transition as other buttons */
+  border: none;
+  font-size: 1rem;
+  
+  /* Make it span the full width of the buttons container */
+  width: 100%;
+  min-width: 340px; /* Minimum width to match button combination */
+}
+
+/* Alternative approach - calculate exact width */
+.btn.primary.resume-btn.full-width {
+  /* Calculate width based on both buttons + gap */
+  width: calc(2 * (0.8rem + 1.6rem + 1.6rem + 0.8rem) + 1rem);
+  /* This equals: 2 * button width + gap between buttons */
+}
+
+.btn.primary.resume-btn:hover {
+  background: #1a5276; /* Same hover color as Get In Touch button */
+}
+
+.btn.primary.resume-btn i {
+  font-size: 1rem;
+}
+
+/* Ensure the resume section matches the buttons container width */
+.buttons {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Make sure resume section has same width as buttons container */
+.resume-section {
+  width: 50%;
+  max-width: none; /* Remove any max-width restrictions */
+}
+
+/* Responsive adjustments */
+@media(max-width: 900px) {
+  .resume-section {
+    justify-content: center;
+    margin-left: 0;
+  }
+  
+  .btn.primary.resume-btn {
+    width: auto;
+    min-width: 280px; /* Adjust for mobile */
+    padding: 0.8rem 1.6rem;
+  }
+}
+
+@media(max-width: 600px) {
+  .btn.primary.resume-btn {
+    min-width: 250px;
+    font-size: 0.95rem;
+  }
+}
 
 /* Profile Image */
 .hero-img img {
