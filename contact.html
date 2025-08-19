@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="contact">
+  <header>
+    <nav class="navbar">
+      <div class="logo">Bhanu Harshith</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="certifications.html">Certifications</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="contact-section">
+    <h2>Get In Touch</h2>
+    <p class="subtitle">Let's connect and collaborate</p>
+
+    <div class="contact-container">
+      <!-- Left: Contact Info -->
+      <div class="contact-info">
+        <div class="info-card">
+          <div class="info-icon"><i class="fas fa-envelope"></i></div>
+          <div class="info-text">
+            <h4>Email</h4>
+            <a href="mailto:bhanuharshith2004@gmail.com">bhanuharshith2004@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+          <div class="info-text">
+            <h4>Phone</h4>
+            <span>+91 96035 66399</span>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon"><i class="fab fa-linkedin"></i></div>
+          <div class="info-text">
+            <h4>LinkedIn</h4>
+            <a href="https://www.linkedin.com/in/bhanu-harshith-balusu-62a470250/" target="_blank">Connect with me</a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon"><i class="fab fa-github"></i></div>
+          <div class="info-text">
+            <h4>GitHub</h4>
+            <a href="https://github.com/bhanuharshithbalusu" target="_blank">View my repositories</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Contact Form -->
+      <div class="contact-form">
+        <!-- Success Message -->
+        <div id="success-message" class="message success-message" style="display: none;">
+          <i class="fas fa-check-circle"></i>
+          <span>Thank you! Your message has been sent successfully. I'll get back to you soon!</span>
+        </div>
+        
+        <!-- Error Message -->
+        <div id="error-message" class="message error-message" style="display: none;">
+          <i class="fas fa-exclamation-circle"></i>
+          <span>Oops! Something went wrong. Please try again or contact me directly.</span>
+        </div>
+
+        <!-- Contact Form -->
+        <form id="contact-form" action="https://formspree.io/f/xqalvzqk" method="POST">
+          <input type="text" name="name" placeholder="Your Name" required>
+          <input type="email" name="email" placeholder="Your Email" required>
+          <input type="text" name="subject" placeholder="Subject" required>
+          <textarea name="message" placeholder="Your Message" rows="6" required></textarea>
+          
+          <!-- Hidden field for better spam protection -->
+          <input type="hidden" name="_subject" value="New Portfolio Contact Form Submission">
+          <input type="hidden" name="_next" value="">
+          
+          <button type="submit" id="submit-btn">
+            <span class="btn-text">Send Message</span>
+            <span class="btn-loading" style="display: none;">
+              <i class="fas fa-spinner fa-spin"></i> Sending...
+            </span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Bhanu Harshith | Portfolio</p>
+  </footer>
+
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', function(event) {
+      event.preventDefault();
+      
+      const form = this;
+      const submitBtn = document.getElementById('submit-btn');
+      const btnText = submitBtn.querySelector('.btn-text');
+      const btnLoading = submitBtn.querySelector('.btn-loading');
+      const successMessage = document.getElementById('success-message');
+      const errorMessage = document.getElementById('error-message');
+      
+      // Show loading state
+      btnText.style.display = 'none';
+      btnLoading.style.display = 'inline-flex';
+      submitBtn.disabled = true;
+      
+      // Hide previous messages
+      successMessage.style.display = 'none';
+      errorMessage.style.display = 'none';
+      
+      // Create FormData object
+      const formData = new FormData(form);
+      
+      // Submit to Formspree
+      fetch(form.action, {
+        method: form.method,
+        body: formData,
+        headers: {
+          'Accept': 'application/json'
+        }
+      })
+      .then(response => {
+        if (response.ok) {
+          // Success!
+          successMessage.style.display = 'flex';
+          form.reset();
+          
+          // Scroll to success message
+          successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          
+          console.log('Form submitted successfully!');
+        } else {
+          // Error response from Formspree
+          response.json().then(data => {
+            if (Object.hasOwnProperty.call(data, 'errors')) {
+              errorMessage.querySelector('span').textContent = 
+                'Validation errors: ' + data.errors.map(error => error.message).join(', ');
+            }
+            errorMessage.style.display = 'flex';
+          });
+        }
+      })
+      .catch(error => {
+        // Network or other error
+        console.error('Error:', error);
+        errorMessage.style.display = 'flex';
+      })
+      .finally(() => {
+        // Reset button state
+        btnText.style.display = 'inline';
+        btnLoading.style.display = 'none';
+        submitBtn.disabled = false;
+      });
+    });
+  </script>
+
+  <style>
+    /* Message Styles */
+    .message {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 18px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      font-weight: 500;
+      animation: slideIn 0.4s ease;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .success-message {
+      background: linear-gradient(135deg, #d4edda, #c3e6cb);
+      color: #155724;
+      border-left: 4px solid #28a745;
+    }
+    
+    .error-message {
+      background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+      color: #721c24;
+      border-left: 4px solid #dc3545;
+    }
+    
+    .message i {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Enhanced Button States */
+    #submit-btn {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    #submit-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: scale(0.98);
+    }
+    
+    .btn-loading {
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .fa-spinner {
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Form Enhancement */
+    .contact-form form {
+      position: relative;
+    }
+    
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: #95C8D0;
+      box-shadow: 0 0 0 3px rgba(149, 200, 208, 0.2);
+    }
+    
+    /* Responsive Message */
+    @media (max-width: 768px) {
+      .message {
+        padding: 12px 15px;
+        font-size: 0.9rem;
+      }
+      
+      .message i {
+        font-size: 18px;
+      }
+    }
+  </style>
+</body>
+</html>
